@@ -1,15 +1,27 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.gerbenkd.aicojetbrainsplugin</id>
-    <name>aico-jetbrains-plugin</name>
+    <name>aico</name>
     <vendor>gerbenkd</vendor>
 
     <depends>com.intellij.modules.platform</depends>
-
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends>org.jetbrains.plugins.terminal</depends>
+    <depends>com.intellij.modules.vcs</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.gerbenkd.aicojetbrainsplugin.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.gerbenkd.aicojetbrainsplugin.startup.MyProjectActivity" />
+        <applicationConfigurable parentId="tools" instance="com.github.gerbenkd.aicojetbrainsplugin.settings.AicoSettingsConfigurable" id="com.github.gerbenkd.aicojetbrainsplugin.settings.AicoSettingsConfigurable" displayName="Aico"/>
+        <toolWindow factoryClass="com.github.gerbenkd.aicojetbrainsplugin.toolWindow.AicoToolWindowFactory" id="Aico"/>
+        <notificationGroup id="Aico Notifications" displayType="BALLOON" />
     </extensions>
+
+    <actions>
+        <action id="Aico.AddAction" class="com.github.gerbenkd.aicojetbrainsplugin.actions.AicoAddAction" text="Aico add" description="Add file(s) to Aico context">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action id="Aico.DropAction" class="com.github.gerbenkd.aicojetbrainsplugin.actions.AicoDropAction" text="Aico drop" description="Drop file(s) from Aico context">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
 </idea-plugin>
